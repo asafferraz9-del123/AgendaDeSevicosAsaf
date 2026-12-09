@@ -16,19 +16,21 @@ import { styles } from "../styles";
 import { colors } from "../colors";
 import { useSQLiteContext } from "expo-sqlite";
 import { salvarRegistro } from "../services/database";
+import MeuBotao from "../components/MeuBotao";
+import { useAppContext } from "../contexts/AppContext";
 
 export default function HomeScreen({ navigation }) {
   const db = useSQLiteContext();
+
+  const { temaAtual, tema, trocarTema, nomeUsuario, setNomeUsuario } =
+    useAppContext();
+
   // ESTADOS
   const [nome, setNome] = useState("");
   const [contador, setContador] = useState(0);
-  const [temaAtual, setTemaAtual] = useState("light");
 
   const [mensagemSalvamento, setMensagemSalvamento] = useState("");
   const [salvando, setSalvando] = useState(false);
-
-  // TEMA ATUAL
-  const tema = colors[temaAtual] || colors.light;
 
   // RESPONSIVIDADE
   const { width } = useWindowDimensions();
@@ -39,21 +41,10 @@ export default function HomeScreen({ navigation }) {
 
   const progresso = Math.min((contador / meta) * 100, 100);
 
-  // ALTERNAR TEMAS
-  const trocarTema = () => {
-    const temas = ["light", "dark", "purpleTheme"];
-
-    const indiceAtual = temas.indexOf(temaAtual);
-
-    const proximoIndice = (indiceAtual + 1) % temas.length;
-
-    setTemaAtual(temas[proximoIndice]);
-  };
-
   // ABRIR TELA DE RESUMO
   const abrirResumo = () => {
     navigation.navigate("Resumo", {
-      nome: nome.trim() || "Estudante",
+      nome: nomeUsuario.trim() || "Estudante",
       contador,
       meta,
       temaAtual,
@@ -72,7 +63,7 @@ export default function HomeScreen({ navigation }) {
     try {
       // CRIANDO O REGISTRO
       const registro = {
-        nome: nome.trim() || "Estudante",
+        nome: nomeUsuario.trim() || "Estudante",
 
         contador: contador,
 
@@ -138,24 +129,16 @@ export default function HomeScreen({ navigation }) {
           {/* CAMPO DE NOME */}
 
           <TextInput
-            style={[
-              styles.input,
-              {
-                backgroundColor: tema.inputBackground,
-                borderColor: tema.border,
-                color: tema.text,
-              },
-            ]}
+            value={nomeUsuario}
+            onChangeText={setNomeUsuario}
             placeholder="Digite seu nome"
             placeholderTextColor={tema.subtitle}
-            value={nome}
-            onChangeText={setNome}
           />
 
           {/* SAUDAÇÃO */}
 
           <Text style={[styles.boasVindas, { color: tema.text }]}>
-            {nome.trim() ? `Olá, ${nome.trim()}!` : "Olá, estudante!"}
+            {nomeUsuario.trim() ? `Olá, ${nomeUsuario.trim()}!` : "Olá, estudante!"}
           </Text>
 
           {/* PROGRESSO */}
@@ -230,11 +213,7 @@ export default function HomeScreen({ navigation }) {
               onPress={trocarTema}
             >
               <Text style={styles.textoBotao}>
-                {temaAtual === "light"
-                  ? "Tema escuro"
-                  : temaAtual === "dark"
-                    ? "Tema roxo"
-                    : "Tema claro"}
+                {temaAtual === "light" ? "Tema escuro" : "Tema claro"}
               </Text>
             </Pressable>
           </View>
@@ -256,23 +235,11 @@ export default function HomeScreen({ navigation }) {
 
           {/* BOTÃO SALVAR RESULTADO */}
 
-          <Pressable
-            disabled={salvando}
-            style={[
-              styles.botao,
-              {
-                flex: 0,
-                width: "100%",
-                backgroundColor: colors.success,
-                marginTop: 10,
-              },
-            ]}
+          <MeuBotao
+            titulo={salvando ? "Salvando..." : "Salvar resultado"}
+            cor={colors.success}
             onPress={salvarNoHistorico}
-          >
-            <Text style={styles.textoBotao}>
-              {salvando ? "Salvando..." : "Salvar resultado"}
-            </Text>
-          </Pressable>
+          />
 
           {/* MENSAGEM DE CONFIRMAÇÃO */}
 

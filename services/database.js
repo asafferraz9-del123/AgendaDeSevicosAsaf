@@ -1,5 +1,5 @@
 /*
-  BANCO DE DADOS: Meu Contador de Metas
+  BANCO DE DADOS: Meu Contador de Metas / Agenda Fácil
 
   Tecnologia: SQLite
 
@@ -20,6 +20,7 @@ export async function initializeDatabase(db) {
   console.log("Iniciando banco de dados...");
 
   await db.execAsync(`
+    PRAGMA foreign_keys = ON;
 
     CREATE TABLE IF NOT EXISTS historico (
 
@@ -37,9 +38,38 @@ export async function initializeDatabase(db) {
 
     );
 
+    CREATE TABLE IF NOT EXISTS clientes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nome TEXT NOT NULL,
+      telefone TEXT,
+      observacoes TEXT,
+      criado_em TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS servicos (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nome TEXT NOT NULL,
+      descricao TEXT,
+      preco REAL,
+      duracao_min INTEGER,
+      criado_em TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS agendamentos (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      cliente_id INTEGER NOT NULL,
+      servico_id INTEGER NOT NULL,
+      data TEXT NOT NULL,
+      horario TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'agendado',
+      observacoes TEXT,
+      criado_em TEXT NOT NULL,
+      FOREIGN KEY (cliente_id) REFERENCES clientes(id),
+      FOREIGN KEY (servico_id) REFERENCES servicos(id)
+    );
   `);
 
-  console.log("Tabela historico criada ou já existente!");
+  console.log("Tabelas verificadas/criadas com sucesso!");
 }
 
 // ========================================

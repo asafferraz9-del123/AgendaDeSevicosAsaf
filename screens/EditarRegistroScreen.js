@@ -10,6 +10,8 @@ import { styles } from "../styles";
 
 import { atualizarRegistro } from "../services/database";
 
+import CampoTexto from "../components/CampoTexto";
+
 export default function EditarRegistroScreen({ route, navigation }) {
   // CONECTAR AO BANCO
   const db = useSQLiteContext();
@@ -137,21 +139,11 @@ export default function EditarRegistroScreen({ route, navigation }) {
 
         {/* CAMPO NOME */}
 
-        <Text style={{ fontWeight: "bold", marginBottom: 6 }}>
-          Nome do usuário
-        </Text>
-
-        <TextInput
-          style={[
-            styles.input,
-            {
-              marginBottom: 18,
-              borderColor: "#CBD5E1",
-            },
-          ]}
-          value={nome}
-          onChangeText={setNome}
-          placeholder="Digite o nome"
+        <CampoTexto
+          titulo="Nome do usuário"
+          valor={nome}
+          aoAlterar={setNome}
+          placeholder="Digite seu nome"
         />
 
         {/* CAMPO CONTADOR */}

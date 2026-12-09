@@ -1,24 +1,29 @@
 export const colors = {
-  // CORES PRINCIPAIS
-  primary: "#EA580C",
+  // CORES PRINCIPAIS (identidade Agenda Fácil)
+  primary: "#1E3A8A",
+  primaryLight: "#3B82F6",
   success: "#16A34A",
   danger: "#DC2626",
   warning: "#F59E0B",
   purple: "#7C3AED",
   secondary: "#64748B",
-  progress: "#22A447",
+  progress: "#2563EB",
 
   // TEMA CLARO
   light: {
-    background: "#F1F5F9",
+    background: "#F3F7FB",
     surface: "#FFFFFF",
     text: "#0F172A",
     subtitle: "#64748B",
     inputBackground: "#FFFFFF",
-    border: "#CBD5E1",
-    visor: "#EEF2FF",
-    number: "#312E81",
-    progressTrack: "#E2E8F0",
+    border: "#D7E3F3",
+    visor: "#EAF2FF",
+    number: "#1E3A8A",
+    progressTrack: "#DCE8F7",
+    sidebar: "#0F2A5F",
+    sidebarText: "#EAF2FF",
+    sidebarActive: "#1E3A8A",
+    accentSoft: "#E8F1FF",
   },
 
   // TEMA ESCURO
@@ -32,18 +37,10 @@ export const colors = {
     visor: "#334155",
     number: "#FFFFFF",
     progressTrack: "#475569",
+    sidebar: "#0B1628",
+    sidebarText: "#E2E8F0",
+    sidebarActive: "#1E3A8A",
+    accentSoft: "#1E293B",
   },
 
-  // TEMA ROXO
-  purpleTheme: {
-    background: "#1E1B4B",
-    surface: "#312E81",
-    text: "#F5F3FF",
-    subtitle: "#DDD6FE",
-    inputBackground: "#1E1B4B",
-    border: "#7C3AED",
-    visor: "#4C1D95",
-    number: "#FFFFFF",
-    progressTrack: "#6D28D9",
-  },
 };

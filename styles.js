@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
 
-  // CONTEÚDO
+  // CONTEÚDO (legado)
   conteudo: {
     flexGrow: 1,
     justifyContent: "center",
@@ -44,7 +44,7 @@ export const styles = StyleSheet.create({
     marginBottom: 18,
   },
 
-  // CAMPO DE NOME
+  // CAMPO DE NOME / INPUT
   input: {
     width: "100%",
     borderWidth: 1,
@@ -167,5 +167,88 @@ export const styles = StyleSheet.create({
     marginTop: 18,
     fontSize: 12,
     textAlign: "center",
+  },
+
+  // ===== AGENDA FÁCIL (novas telas) =====
+  paginaConteudo: {
+    flexGrow: 1,
+    padding: 20,
+  },
+  paginaTitulo: {
+    fontSize: 26,
+    fontWeight: "800",
+    marginBottom: 4,
+  },
+  paginaSubtitulo: {
+    fontSize: 14,
+    marginBottom: 20,
+  },
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 14,
+  },
+  cardInfo: {
+    borderRadius: 16,
+    padding: 18,
+    borderWidth: 1,
+    minWidth: 160,
+    flexGrow: 1,
+    flexBasis: 160,
+  },
+  cardLabel: {
+    fontSize: 13,
+    fontWeight: "600",
+    marginBottom: 6,
+  },
+  cardValor: {
+    fontSize: 30,
+    fontWeight: "800",
+  },
+  secao: {
+    marginTop: 22,
+  },
+  secaoTitulo: {
+    fontSize: 17,
+    fontWeight: "700",
+    marginBottom: 12,
+  },
+  listaVazia: {
+    textAlign: "center",
+    paddingVertical: 18,
+    fontSize: 14,
+  },
+  itemLinha: {
+    borderRadius: 14,
+    padding: 14,
+    borderWidth: 1,
+    marginBottom: 10,
+  },
+  itemTitulo: {
+    fontSize: 15,
+    fontWeight: "700",
+    marginBottom: 2,
+  },
+  itemTexto: {
+    fontSize: 13,
+    marginTop: 2,
+  },
+  acoesLinha: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 10,
+    marginTop: 10,
+  },
+  botaoPequeno: {
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  botaoPequenoTexto: {
+    color: "#FFFFFF",
+    fontWeight: "700",
+    fontSize: 13,
   },
 });
